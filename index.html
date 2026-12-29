@@ -5,7 +5,7 @@
 <title>Our wedding</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#203e34;--rust:#a44329;--paper:#fcf7eb;--line:#27483944}
+:root{--ink:#142b46;--brown:#452d24;--sky:#bcd9ee;--rust:#22513d;--paper:#fcf7eb;--line:#27483944}
 body{margin:0;background:var(--paper);color:var(--ink);text-align:center;font:18px/1.5 Georgia,serif}
 a,button{color:inherit;cursor:pointer}
 nav,footer,.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
@@ -38,8 +38,42 @@ footer{padding:25px;background:var(--ink);color:var(--paper);gap:25px}
 main{min-height:80vh}
 #play{margin:30px auto;max-width:650px}
 input{font:18px Georgia;width:155px;text-transform:uppercase}
-.tile{display:inline-grid;place-items:center;width:44px;height:46px;margin:3px;border-radius:50%;background:#e0dacb;font:bold 20px Georgia}
-.hit{background:#245344;color:white}.near{background:#f6bd64}
+nav{background:var(--ink);color:var(--paper)}
+nav a:not(.pill)[aria-current],nav a:not(.pill):hover,.logo{color:var(--sky)}
+nav .pill{background:var(--sky);color:var(--ink)}
+nav .pill:hover{background:var(--paper)}
+footer{background:var(--brown)}
+h1,h2,h3{color:var(--brown)}
+.hero h1,#party h2{color:inherit}
+.hero{background:linear-gradient(#b4d5ec,#e3edf0 56%,#fff4dd)}
+.card{background:#e1edf3;border-color:#b4cddd}
+a.card:hover{background:var(--sky)}
+a.card:nth-child(2n){background:var(--ink);color:var(--paper)}
+a.card:nth-child(2n) :is(small,h3){color:var(--sky)}
+a.card:nth-child(3n){background:var(--brown);color:var(--paper)}
+a.card:nth-child(3n) :is(small,h3){color:var(--paper)}
+article:has(#play){padding:24px 12px}
+article:has(#play) h1{font-size:clamp(36px,5vw,60px)}
+article:has(#play)>p,#play{margin:12px auto}
+#board button{font:750 clamp(10px,2.85vw,17px) system-ui;background:#d6e7f2;border:0;padding:clamp(16px,4vw,28px) 0;color:var(--ink)}
+#board button[aria-pressed=true]{background:var(--brown);color:white}
+#board button:hover{outline:2px solid var(--ink)}
+#history{display:grid;grid-template-columns:repeat(5,1fr);width:min(80%,31vh,280px);margin:12px auto;gap:5px}
+.tile{display:grid;place-items:center;border:1px solid #99b3c6;aspect-ratio:1;border-radius:9px;font:750 clamp(17px,3vh,27px) system-ui;background:#fffdf7}
+#keys{max-width:490px;margin:auto}
+#keys div{display:flex;justify-content:center;gap:4px;margin:5px auto}
+#keys button{padding:0;height:46px;border:0;border-radius:7px;flex:0 1 9%;background:var(--sky);color:var(--ink);font:bold 14px system-ui;touch-action:manipulation}
+#keys button:hover{outline:2px solid var(--brown)}
+#keys button.wide{flex-basis:15%;font-size:11px}
+#keys .hit,.tile.hit{background:#23523f;color:white}
+#keys .near,.tile.near{background:#e6b86d;color:#38261e}
+#keys .miss,.tile.miss{background:#526579;color:white}
+#play.dive{background:radial-gradient(ellipse at top,#295477,#101f34);color:var(--paper);padding:30px 16px;border-radius:24px}
+.dive :is(h3,small){color:var(--sky)}
+.dive input{text-transform:none;width:min(95%,280px);color:var(--ink);background:var(--paper)}
+.dive button{background:var(--sky);color:var(--ink)}
+.dive form{margin:22px auto}
+.dive progress{accent-color:#bbdfec;width:80%}
 #tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:22px 0}
 #tiles button{padding:16px 0;font-size:clamp(10px,2vw,14px);letter-spacing:0;border-radius:6px}
 #msg{min-height:28px;color:var(--rust)}
@@ -96,26 +130,26 @@ button:disabled{opacity:.55;cursor:default}
 <g id="tree"><path d="M-3 0V-60H3V0" fill="#493e27"/><path d="M0-174Q-16-157-19-110Q-34-31 0-25Q32-29 18-98Q15-151 0-174" fill="#254635"/><path d="M0-174Q-24-46 0-25Q-34-31-19-110Q-16-157 0-174" fill="#526542"/></g>
 <filter id="paper"><feTurbulence baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter>
 </defs>
-<circle cx="720" cy="150" r="94" fill="#e89c63"/>
-<path fill="#b9b693" d="M0 70Q380 30 740 190Q1150 4 1440 80V390H0"/>
-<path fill="#87906b" d="M0 170Q240 65 640 176T1440 70V390H0"/>
-<path fill="#d1b770" d="M0 290Q640 82 1440 235V390H0"/>
+<circle cx="720" cy="150" r="94" fill="#fff4cf"/>
+<path fill="#99bbd4" d="M0 70Q380 30 740 190Q1150 4 1440 80V390H0"/>
+<path fill="#708fa8" d="M0 170Q240 65 640 176T1440 70V390H0"/>
+<path fill="#bdcfc3" d="M0 290Q640 82 1440 235V390H0"/>
 <g transform="translate(700 195)">
 <use href="#tree" transform="translate(-80 0) scale(.56)"/>
 <use href="#tree" transform="translate(-53 0) scale(.42)"/>
 <path fill="#fff3d8" d="M-30 0V-40L0-72L30-40H92V0"/>
 <path fill="#bdab87" d="M30 0V-40H92V0"/>
-<path fill="#93462d" d="M-38-39L0-80H62L100-39H27L0-68L-26-39"/>
+<path fill="#57382d" d="M-38-39L0-80H62L100-39H27L0-68L-26-39"/>
 <path fill="#394637" d="M-8 0V-18A8 8 0 0 1 8-18V0M46-14V-30H54V-14M68-14V-30H76V-14"/>
 <circle cy="-44" r="5" fill="#394637"/>
 <use href="#tree" transform="translate(117 4) scale(.68)"/>
 </g>
-<path fill="#677949" d="M0 145Q470 175 860 272T1440 212V390H0"/>
-<path fill="#435e40" d="M0 330Q320 389 791 258T1440 181V390H0"/>
-<path fill="#f1dbac" d="M700 195Q770 213 661 236T714 288Q861 322 722 390H568Q817 330 667 296T649 230Q755 209 694 195"/>
+<path fill="#456b61" d="M0 145Q470 175 860 272T1440 212V390H0"/>
+<path fill="#274b49" d="M0 330Q320 389 791 258T1440 181V390H0"/>
+<path fill="#ffefd6" d="M700 195Q770 213 661 236T714 288Q861 322 722 390H568Q817 330 667 296T649 230Q755 209 694 195"/>
 <use href="#tree" transform="translate(331 290) scale(1.36)"/><use href="#tree" transform="translate(390 296) scale(.98)"/>
 <use href="#tree" transform="translate(1080 290) scale(1.5)"/>
-<path fill="#233f34" d="M0 203Q320 260 542 390H0M1440 205Q1110 242 818 390H1440"/>
+<path fill="#162e43" d="M0 203Q320 260 542 390H0M1440 205Q1110 242 818 390H1440"/>
 <rect width="100%" height="100%" filter="url(#paper)" opacity=".12"/>
 </svg>
 </div>
@@ -160,15 +194,16 @@ button:disabled{opacity:.55;cursor:default}
 const links={registry:'',rsvp:''}
 const $=s=>document.querySelector(s)
 const games={
- letters:['Love Letters','Find a five-letter wedding word using color clues.'],
- tables:['Seating Chart','Find four groups of four words. Each table has one hidden connection.'],
- quiz:['Who knows us?','A quick round of trivia about the two of us.'],
+ letters:['Wordle','Find a five-letter wedding word using color clues.'],
+ tables:['Connections','Find four groups of four words. Each table has one hidden connection.'],
+ quiz:['Krillion','Dive deeper with less obvious answers about us.'],
  catch:['Bouquet Blitz','Catch as many bouquets as you can in 15 seconds.'],
- memory:['Perfect Pairs','Match the wedding keepsakes in as few turns as possible.']
+ memory:['Memory','Match the wedding keepsakes in as few turns as possible.']
 }
 const main=$('main')
 let timer, taps=0
 function render(){
+ document.onkeydown=null
  clearInterval(timer)
  taps=0
  const id=location.hash.slice(1)
@@ -180,7 +215,7 @@ function render(){
  })
  let html=''
  if(page==='games'){
-  html='<small>The wedding arcade</small><h1>Let’s play</h1><div class="grid">'+Object.entries(games).map(([key,[name,desc]],i)=>
+  html='<small>The wedding arcade · Unofficial editions</small><h1>Let’s play</h1><div class="grid">'+Object.entries(games).map(([key,[name,desc]],i)=>
   '<a class="card" href="#'+key+'"><small>0'+(i+1)+' / Play →</small><h3>'+name+'</h3>'+desc+'</a>').join('')+'</div>'
  }else if(active==='games'){
   html='<a href="#games">← All games</a><h1>'+games[page][0]+'</h1><p>'+games[page][1]+'</p><div id="play"></div><p role="status" id="msg"></p><button id="again">Restart</button>'
@@ -217,17 +252,52 @@ function score(word,guess){
 }
 function letters(box,say){
  const [word,hint]=shuffle([['TOAST','Raise a glass'],['AISLE','A memorable walk'],['DANCE','A first for two'],['RINGS','Two circles'],['VOWED','Made a promise'],['CAKES','Sweet tiers'],['ROSES','Classic bouquet blooms']])[0]
- let turn=0
- box.innerHTML='<p>Green = right spot · Gold = wrong spot<br>Gray = no match · Six tries</p><div id="history"></div><form class="row"><input required aria-label="Five letters" maxlength="5" pattern="[A-Za-z]{5}" autocomplete="off"><button>Guess</button></form><p>Clue · '+hint+'</p>'
- const input=box.querySelector('input')
- box.querySelector('form').onsubmit=e=>{
-  e.preventDefault()
-  const guess=input.value.toUpperCase()
-  const rank=score(word,guess)
-  $('#history').insertAdjacentHTML('beforeend','<div>'+rank.map((r,i)=>'<span class="tile '+r+'" aria-label="'+guess[i]+' '+(r||'absent')+'">'+guess[i]+'</span>').join('')+'</div>')
-  turn++
-  if(guess===word||turn===6){e.target.remove();say(guess===word?'You got it in '+turn+'!':'The word was '+word+'.')}
-  else{input.value='';input.focus();say((6-turn)+' tries left')}
+ let turn=0,guess='',finished=false
+ box.innerHTML='<div id="history"></div><div id="keys"></div><details><summary>Hint &amp; colors</summary><p>'+hint+'. Green means correct, gold means misplaced, slate means no match.</p></details>'
+ const cells=Array.from({length:30},()=>{
+  const cell=document.createElement('span')
+  cell.className='tile';$('#history').append(cell);return cell
+ })
+ const keys={}
+ for(const row of ['QWERTYUIOP','ASDFGHJKL','ZXCVBNM']){
+  const line=document.createElement('div')
+  $('#keys').append(line)
+  for(const key of row.startsWith('Z')?['Enter',...row,'Backspace']:[...row]){
+   const b=document.createElement('button')
+   if(key.length>1)b.className='wide'
+   b.textContent=key==='Backspace'?'⌫':key
+   b.setAttribute('aria-label',key)
+   b.onclick=()=>press(key)
+   line.append(b);keys[key]=b
+  }
+ }
+ document.onkeydown=e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return
+  if(e.key==='Enter'&&e.target.closest('a,summary,button:not(#keys button)'))return
+  const k=e.key.length===1?e.key.toUpperCase():e.key
+  if(Object.hasOwn(keys,k)){e.preventDefault();press(k)}
+ }
+ function press(k){
+  if(finished)return
+  say('')
+  if(k==='Enter'){
+   if(guess.length!==5){say('Enter five letters.');return}
+   const ranks=['','miss','near','hit']
+   score(word,guess).forEach((value,i)=>{
+    const result=value||'miss',key=keys[guess[i]],cell=cells[turn*5+i]
+    cell.classList.add(result)
+    cell.setAttribute('aria-label',guess[i]+' '+result)
+    if(ranks.indexOf(result)>ranks.indexOf(key.className))key.className=result
+   })
+   turn++
+   finished=guess===word||turn===6
+   say(finished?(guess===word?'You got it in '+turn+'!':'The word was '+word+'.'):(6-turn)+' tries left')
+   guess=''
+   return
+  }
+  if(k==='Backspace')guess=guess.slice(0,-1)
+  else if(guess.length<5)guess+=k
+  for(let i=0;i<5;i++)cells[turn*5+i].textContent=guess[i]||''
  }
 }
 function tables(box,say){
@@ -312,33 +382,38 @@ function tables(box,say){
  start(0)
 }
 function quiz(box,say){
- // Sample questions. The first option is correct before shuffling.
- const questions=[
- ['Which instrument does Jack play?','Guitar','Cello','Saxophone'],
- ['Which trip would fit our honeymoon wish list?','Hiking through Hawaii','A week of chess lessons','A silent reading retreat'],
- ['Which album is a Jack favorite?','Discovery','Abbey Road','Rumours']
+ // Answers are ordered from familiar to obscure. Slash-separated aliases share points.
+ const rounds=[
+  ['Name a place on our honeymoon shortlist.','Hawaii','Alaska','Dominican Republic/DR/the Dominican Republic','Outer Banks/the Outer Banks/OBX','Canary Islands/the Canary Islands/Canaries','South Dakota/SD'],
+  ['Name a hobby Jack enjoys.','Guitar/playing guitar','Photography/photos','Snowboarding','Mountain biking/MTB','Backpacking/hiking','3D printing/3dprinting'],
+  ['Name a color on our wedding website.','Blue','Navy/navy blue','Brown/dark brown','Light blue/sky blue','Cream/ivory','Forest green/green'],
+  ['Name a Wisconsin city in our wedding search, from Milwaukee to Dodgeville.','Milwaukee','Madison','Waukesha','Dodgeville'],
+  ['Name another game in our wedding arcade.','Wordle','Connections','Memory/Memory match','Bouquet Blitz/Bouquet']
  ]
- let i=0,points=0
+ let i=0,total=0
+ box.classList.add('dive')
  function next(){
-  const [q,...answers]=questions[i]
-  box.innerHTML='<small>Sample round · '+(i+1)+' of '+questions.length+'</small><h3>'+q+'</h3><div class="row"></div>'
-  for(const answer of shuffle(answers)){
+  say('')
+  const [question,...bank]=rounds[i]
+  box.innerHTML='<small>Depth '+total+' m · Round '+(i+1)+' / '+rounds.length+'</small><p><progress max="'+rounds.length+'" value="'+i+'"></progress></p><h3>'+question+'</h3><form class="row"><input required autocomplete="off" aria-label="Your answer" placeholder="Type an answer"><button>Dive</button></form><button id="skip">Skip</button><p>Each question has a short answer list. Hidden gems earn more depth. Scores are preset.</p>'
+  const input=box.querySelector('input')
+  function finish(n){
+   const points=n<0?0:Math.round(20+80*n/(bank.length-1))
+   total+=points;i++
+   box.innerHTML='<small>+'+points+' m</small><h3>'+total+' m deep</h3><p>Answers, shallow to deep</p><p>'+bank.map((a,j)=>j===n?'<strong>'+a.split('/')[0]+'</strong>':a.split('/')[0]).join(' · ')+'</p>'
+   if(i===rounds.length){say('Final depth · '+total+' / 500 m');return}
+   say('')
    const b=document.createElement('button')
-   b.textContent=answer
-   box.querySelector('.row').append(b)
-   b.onclick=()=>{
-    if(answer===answers[0])points++
-    say(answer===answers[0]?'Correct!':'Answer: '+answers[0])
-    box.querySelectorAll('button').forEach(btn=>btn.disabled=true)
-    if(++i===questions.length)box.insertAdjacentHTML('beforeend','<h3>'+points+' / '+i+'</h3>')
-    else{
-     const n=document.createElement('button')
-     n.textContent='Next question'
-     n.onclick=()=>{say('');next()}
-     box.append(n)
-    }
-   }
+   b.textContent='Next prompt';b.onclick=next;box.append(b)
   }
+  box.querySelector('form').onsubmit=e=>{
+   e.preventDefault()
+   const answer=input.value.trim().toLowerCase()
+   const n=bank.findIndex(a=>a.toLowerCase().split('/').includes(answer))
+   if(n<0){say('That’s outside our list. Try another answer or skip.');input.select();return}
+   finish(n)
+  }
+  $('#skip').onclick=()=>finish(-1)
  }
  next()
 }

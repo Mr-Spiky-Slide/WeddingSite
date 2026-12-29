@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our wedding</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#203e34;--rust:#a44329;--paper:#fcf7eb;--line:#27483944}
+body{margin:0;background:var(--paper);color:var(--ink);text-align:center;font:18px/1.5 Georgia,serif}
+a,button{color:inherit;cursor:pointer}
+nav,footer,.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+nav{padding:16px 4%;gap:clamp(12px,3vw,50px);border-bottom:1px solid var(--line)}
+nav a,small,.pill,footer,button{font:600 12px/1.45 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;text-decoration:none}
+nav a{padding:9px 0;border-bottom:1px solid transparent}
+nav a:not(.pill)[aria-current],nav a:not(.pill):hover{color:var(--rust);border-color:currentColor}
+button,.pill,input{border:1px solid var(--ink);border-radius:35px;background:transparent;padding:13px 23px}
+button:hover,.pill,.chosen,button[aria-pressed=true]{background:var(--ink);color:white}
+.pill:hover{background:var(--rust)}
+.logo{touch-action:manipulation;font:italic 30px Georgia;letter-spacing:-3px;border:none;padding:0 8px;text-transform:none;margin-right:auto}
+h1,h2,h3{font-weight:400;line-height:1.05;margin:.32em auto;letter-spacing:-.05em}
+h1{font-size:clamp(48px,7vw,108px)}
+h2{font-size:clamp(34px,4vw,66px)}
+h3{font-size:30px}
+em,small{color:var(--rust)}
+p{max-width:46ch;margin:20px auto}
+.hero{padding-top:clamp(48px,8vh,110px);background:linear-gradient(#fcf7eb,#f7dbb5)}
+.hero h1{font-size:clamp(60px,9vw,154px);margin:.22em 10px}
+svg{width:100%;display:block;height:clamp(255px,26vw,550px);margin-top:12px}
+article{max-width:1080px;padding:65px 18px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;margin:36px auto}
+.card{padding:32px 20px;background:#f4eddb;border-radius:8px;text-decoration:none;border:1px solid #e4dac2}
+a.card:hover{background:#eddfc5;transform:translateY(-3px)}
+.card p{margin-bottom:0}
+details{max-width:680px;margin:auto;border-bottom:1px solid var(--line);text-align:left;padding:18px 0}
+summary{cursor:pointer;font-size:22px}
+details p{margin:12px 0}
+footer{padding:25px;background:var(--ink);color:var(--paper);gap:25px}
+main{min-height:80vh}
+#play{margin:30px auto;max-width:650px}
+input{font:18px Georgia;width:155px;text-transform:uppercase}
+.tile{display:inline-grid;place-items:center;width:44px;height:46px;margin:3px;border-radius:50%;background:#e0dacb;font:bold 20px Georgia}
+.hit{background:#245344;color:white}.near{background:#f6bd64}
+#tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:22px 0}
+#tiles button{padding:16px 0;font-size:clamp(10px,2vw,14px);letter-spacing:0;border-radius:6px}
+#msg{min-height:28px;color:var(--rust)}
+#field{height:300px;position:relative;overflow:hidden;background:#efe4cb;border-radius:12px;touch-action:manipulation}
+#target{position:absolute;font:34px Georgia;width:62px;height:62px;padding:0;background:white;color:var(--rust)}
+#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:15px 0}
+#board button{padding:18px 0;font-size:clamp(10px,2.65vw,15px);letter-spacing:0;text-transform:none;border-radius:8px}
+#rounds button,#actions button{padding:10px 12px;font-size:11px}
+button:disabled{opacity:.55;cursor:default}
+#solved div{margin:6px 0;padding:8px;border-radius:8px;font-size:16px}
+#heart{touch-action:manipulation}
+#party{background:radial-gradient(ellipse at top,#235474,#090e23 70%);color:#fff;border:none;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:16px;overflow:auto}
+#party button{color:white;border-color:#bfcdf7}
+#party h2{font-size:clamp(30px,6vh,65px)}
+#party p{font:16px system-ui;margin:10px auto}
+.stage{position:relative;width:min(94%,600px,76vh);margin:auto;isolation:isolate;padding:6px 0}
+.stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#5594b333 0 2px,transparent 3px 12%),linear-gradient(#142243,#447899);border-radius:50% 50% 8px 8px;z-index:-2}
+.ball{font-size:clamp(34px,7vh,68px);line-height:1.1;filter:grayscale(1)}
+.floor{width:75%;margin:0 auto 4%;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;transform:perspective(540px) rotateX(29deg);transform-origin:50% 50%;background:#081125;padding:7px;border-radius:10px}
+#party .pad{background:radial-gradient(circle,#587698 40%,#172744 43%);border:1px solid #5b709a;border-radius:6px;padding:0;aspect-ratio:1.2;opacity:1;font-size:16px}
+#party .lit{background:radial-gradient(circle,#c7ffff 2%,#00b8b5 60%,#006873);color:#072238;box-shadow:0 0 10px #57fafa}
+.guests{display:flex;justify-content:space-around;margin-top:10px}
+.guest{position:relative;display:block;width:12%;aspect-ratio:.72;transform-origin:bottom}
+.guest:before{content:'';position:absolute;top:0;left:20%;width:60%;height:42%;border-radius:50%;background:radial-gradient(circle at 35% 53%,#281937 5%,transparent 6%),radial-gradient(circle at 66% 53%,#281937 5%,transparent 6%),var(--skin);box-shadow:inset 0 7px #342337}
+.guest:after{content:'';position:absolute;inset:40% 21% 5%;border-radius:35% 35% 5% 5%;background:linear-gradient(130deg,#ffffff66,transparent),var(--coat);box-shadow:0 5px #172137}
+.guest i{position:absolute;background:var(--skin);width:15%;height:45%;top:45%;left:12%;border-radius:20px;transform-origin:top;transform:rotate(16deg)}
+.guest i+i{left:73%;transform:rotate(-16deg)}
+.live .guest{animation:bop .5s ease-in-out infinite alternate}
+.live .guest i{animation:wave .5s infinite alternate}
+.live .guest i+i{animation-direction:alternate-reverse}
+.live .guest:nth-child(even){animation-direction:alternate-reverse}
+.live .ball,.live .lit{animation:tint 2s linear infinite}
+.live .stage:after{content:'';position:absolute;inset:0;z-index:-1;background:conic-gradient(from 130deg at 50% 0,#ff55d788,transparent 24deg,#ffcc44aa 54deg,transparent 75deg,#00ffec99 100deg,transparent 101deg);animation:tint 3s linear infinite}
+@keyframes tint{to{filter:hue-rotate(360deg)}}
+@keyframes bop{from{transform:rotate(-12deg) scaleY(.87)}to{transform:rotate(12deg) translateY(-10%)}}
+@keyframes wave{to{transform:rotate(158deg)}}
+@media(prefers-reduced-motion:reduce){#party *,#party .stage:after{animation:none!important}}
+@media(max-width:720px){nav{gap:4px 16px}nav a{font-size:10px}.logo{width:100%;margin:auto}.hero h1 em{display:block;font-size:.86em}article{padding-top:40px}}
+</style>
+<nav aria-label="Wedding">
+<button class="logo" aria-label="Wedding monogram">J&amp;J</button>
+<a href="#home">Home</a><a href="#wedding">Wedding</a><a href="#travel">Travel</a><a href="#registry">Registry</a><a href="#games">Games</a><a href="#faq">FAQ</a><a class="pill" href="#rsvp">RSVP</a>
+</nav>
+<main></main>
+<footer>Made with love <button id="heart" aria-label="Heart">♥</button><a href="#home">Home</a></footer>
+<template id="home">
+<div class="hero">
+<small>We're getting married</small>
+<h1>Jack <em>&amp; Jazmin</em></h1>
+<p>We can’t wait to celebrate with you.</p>
+<a class="pill" href="#wedding">Wedding details ↓</a>
+<svg viewBox="0 0 1440 390" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<g id="tree"><path d="M-3 0V-60H3V0" fill="#493e27"/><path d="M0-174Q-16-157-19-110Q-34-31 0-25Q32-29 18-98Q15-151 0-174" fill="#254635"/><path d="M0-174Q-24-46 0-25Q-34-31-19-110Q-16-157 0-174" fill="#526542"/></g>
+<filter id="paper"><feTurbulence baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<circle cx="720" cy="150" r="94" fill="#e89c63"/>
+<path fill="#b9b693" d="M0 70Q380 30 740 190Q1150 4 1440 80V390H0"/>
+<path fill="#87906b" d="M0 170Q240 65 640 176T1440 70V390H0"/>
+<path fill="#d1b770" d="M0 290Q640 82 1440 235V390H0"/>
+<g transform="translate(700 195)">
+<use href="#tree" transform="translate(-80 0) scale(.56)"/>
+<use href="#tree" transform="translate(-53 0) scale(.42)"/>
+<path fill="#fff3d8" d="M-30 0V-40L0-72L30-40H92V0"/>
+<path fill="#bdab87" d="M30 0V-40H92V0"/>
+<path fill="#93462d" d="M-38-39L0-80H62L100-39H27L0-68L-26-39"/>
+<path fill="#394637" d="M-8 0V-18A8 8 0 0 1 8-18V0M46-14V-30H54V-14M68-14V-30H76V-14"/>
+<circle cy="-44" r="5" fill="#394637"/>
+<use href="#tree" transform="translate(117 4) scale(.68)"/>
+</g>
+<path fill="#677949" d="M0 145Q470 175 860 272T1440 212V390H0"/>
+<path fill="#435e40" d="M0 330Q320 389 791 258T1440 181V390H0"/>
+<path fill="#f1dbac" d="M700 195Q770 213 661 236T714 288Q861 322 722 390H568Q817 330 667 296T649 230Q755 209 694 195"/>
+<use href="#tree" transform="translate(331 290) scale(1.36)"/><use href="#tree" transform="translate(390 296) scale(.98)"/>
+<use href="#tree" transform="translate(1080 290) scale(1.5)"/>
+<path fill="#233f34" d="M0 203Q320 260 542 390H0M1440 205Q1110 242 818 390H1440"/>
+<rect width="100%" height="100%" filter="url(#paper)" opacity=".12"/>
+</svg>
+</div>
+<article>
+<small>Before the big day</small><h2>Make yourself at home</h2>
+<div class="grid">
+<a class="card" href="#travel"><h3>Plan your trip</h3>Directions &amp; places to stay →</a>
+<a class="card" href="#games"><h3>Play a round</h3>Puzzles, trivia &amp; arcade →</a>
+<a class="card" href="#faq"><h3>Good to know</h3>Guest questions →</a>
+</div>
+</article>
+</template>
+<template id="wedding">
+<small>Our wedding</small><h1>The big day</h1>
+<p>We’ll share the date and location here as soon as we’ve made it official.</p>
+<div class="grid">
+<div class="card"><small>01</small><h3>Ceremony</h3>Time and venue to come</div>
+<div class="card"><small>02</small><h3>Reception</h3>Dinner details to come</div>
+<div class="card"><small>03</small><h3>Dancing</h3>Bring your favorite moves!</div>
+</div>
+<a class="pill" href="#travel">Plan your trip →</a>
+</template>
+<template id="travel">
+<small>Travel &amp; stay</small><h1>Getting here</h1>
+<div class="grid">
+<div class="card"><h3>Directions</h3>We’ll add maps and parking instructions once the venue is confirmed.</div>
+<div class="card"><h3>Where to stay</h3>Check back before booking for nearby hotels and any group rates.</div>
+</div>
+<a href="#faq">More guest questions →</a>
+</template>
+<template id="faq">
+<small>Guest guide</small><h1>Good to know</h1>
+<details><summary>What should I wear?</summary><p>We’ll post the dress code and indoor or outdoor plans here.</p></details>
+<details><summary>Can I bring a guest or my children?</summary><p>Please check the names on your invitation when it arrives.</p></details>
+<details><summary>What if I have a food allergy?</summary><p>Please let us know directly so we can discuss it with our caterer.</p></details>
+<details><summary>How do I RSVP?</summary><p>Visit the <a href="#rsvp">RSVP page</a> after invitations go out.</p></details>
+<details><summary>Is there a secret?</summary><p>Start at the games. Three taps on our initials, then follow your heart twice.</p></details>
+</template>
+<script src="disco.js"></script>
+<script>
+// Fill in public links here when ready. Keep responses outside this repository.
+const links={registry:'',rsvp:''}
+const $=s=>document.querySelector(s)
+const games={
+ letters:['Love Letters','Find a five-letter wedding word using color clues.'],
+ tables:['Seating Chart','Find four groups of four words. Each table has one hidden connection.'],
+ quiz:['Who knows us?','A quick round of trivia about the two of us.'],
+ catch:['Bouquet Blitz','Catch as many bouquets as you can in 15 seconds.'],
+ memory:['Perfect Pairs','Match the wedding keepsakes in as few turns as possible.']
+}
+const main=$('main')
+let timer, taps=0
+function render(){
+ clearInterval(timer)
+ taps=0
+ const id=location.hash.slice(1)
+ const page=['wedding','travel','registry','rsvp','faq','games',...Object.keys(games)].includes(id)?id:'home'
+ const active=Object.hasOwn(games,page)?'games':page
+ document.querySelectorAll('nav a').forEach(a=>{
+  if(a.hash==='#'+active)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ })
+ let html=''
+ if(page==='games'){
+  html='<small>The wedding arcade</small><h1>Let’s play</h1><div class="grid">'+Object.entries(games).map(([key,[name,desc]],i)=>
+  '<a class="card" href="#'+key+'"><small>0'+(i+1)+' / Play →</small><h3>'+name+'</h3>'+desc+'</a>').join('')+'</div>'
+ }else if(active==='games'){
+  html='<a href="#games">← All games</a><h1>'+games[page][0]+'</h1><p>'+games[page][1]+'</p><div id="play"></div><p role="status" id="msg"></p><button id="again">Restart</button>'
+ }else if(page==='registry'||page==='rsvp'){
+  const gifts=page==='registry'
+  html=gifts?'<small>Gift registry</small><h1>Thank you</h1><p>Having you there means the most to us.</p>':'<small>RSVP</small><h1>Will you join us?</h1>'
+  html+=links[page]?'<a class="pill" href="'+links[page]+'">'+(gifts?'Visit registry':'Respond online')+'</a>':'<p>'+(gifts?'We’ll share our registry here when it’s ready.':'RSVPs aren’t open yet. Check back when your invitation arrives.')+'</p>'
+ }else html=$('#'+page).innerHTML
+ main.innerHTML=page==='home'?html:'<article>'+html+'</article>'
+ document.title=main.querySelector('h1').textContent+' · Our wedding'
+ if($('#again')){
+  $('#again').onclick=render
+  const play=$('#play'), say=text=>$('#msg').textContent=text
+  ;({letters,tables,quiz,catch:bouquet,memory})[page](play,say)
+ }
+ window.scrollTo(0,0)
+}
+function shuffle(items){
+ const a=items.slice()
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[a[i],a[j]]=[a[j],a[i]]
+ }
+ return a
+}
+function score(word,guess){
+ const rest=[...word],rank=Array(5).fill('')
+ for(let i=0;i<5;i++)if(word[i]===guess[i]){rank[i]='hit';rest[i]=null}
+ for(let i=0;i<5;i++){
+  const j=rest.indexOf(guess[i])
+  if(!rank[i]&&j>=0){rank[i]='near';rest[j]=null}
+ }
+ return rank
+}
+function letters(box,say){
+ const [word,hint]=shuffle([['TOAST','Raise a glass'],['AISLE','A memorable walk'],['DANCE','A first for two'],['RINGS','Two circles'],['VOWED','Made a promise'],['CAKES','Sweet tiers'],['ROSES','Classic bouquet blooms']])[0]
+ let turn=0
+ box.innerHTML='<p>Green = right spot · Gold = wrong spot<br>Gray = no match · Six tries</p><div id="history"></div><form class="row"><input required aria-label="Five letters" maxlength="5" pattern="[A-Za-z]{5}" autocomplete="off"><button>Guess</button></form><p>Clue · '+hint+'</p>'
+ const input=box.querySelector('input')
+ box.querySelector('form').onsubmit=e=>{
+  e.preventDefault()
+  const guess=input.value.toUpperCase()
+  const rank=score(word,guess)
+  $('#history').insertAdjacentHTML('beforeend','<div>'+rank.map((r,i)=>'<span class="tile '+r+'" aria-label="'+guess[i]+' '+(r||'absent')+'">'+guess[i]+'</span>').join('')+'</div>')
+  turn++
+  if(guess===word||turn===6){e.target.remove();say(guess===word?'You got it in '+turn+'!':'The word was '+word+'.')}
+  else{input.value='';input.focus();say((6-turn)+' tries left')}
+ }
+}
+function tables(box,say){
+ const sets=[
+  [
+   ['Things you can tie','Knot','Bow','Shoes','Score'],
+   ['At the bar','Bitters','Shaker','Jigger','Lime'],
+   ['Follow “wedding”','Cake','Band','Bells','Planner'],
+   ['Camera settings','Focus','Aperture','ISO','Exposure']
+  ],[
+   ['Things with rings','Saturn','Tree','Phone','Binder'],
+   ['Dance moves','Spin','Dip','Slide','Step'],
+   ['Before “dress”','Sun','Cocktail','Bridesmaid','Rehearsal'],
+   ['Ways to get there','Train','Limo','Ferry','Taxi']
+  ],[
+   ['Can be exchanged','Vows','Glances','Gifts','Currency'],
+   ['At a place setting','Fork','Glass','Plate','Napkin'],
+   ['Things with keys','Piano','Map','Lock','Keyboard'],
+   ['Follow “first”','Dance','Look','Class','Aid']
+  ]
+ ]
+ box.innerHTML='<div class="row" id="rounds"></div><div id="solved"></div><div id="board"></div><p id="lives"></p><div class="row" id="actions"><button>Shuffle</button><button>Clear</button><button class="pill">Submit four</button></div>'
+ const board=$('#board'),actions=$('#actions')
+ const [mix,clear,submit]=actions.children
+ let groups,words,picks,misses,tried,round
+ function draw(){
+  board.replaceChildren()
+  for(const word of words){
+   const b=document.createElement('button')
+   b.textContent=word
+   b.setAttribute('aria-pressed',picks.has(word))
+   b.onclick=()=>{
+    if(picks.has(word))picks.delete(word)
+    else if(picks.size<4)picks.add(word)
+    else return
+    b.setAttribute('aria-pressed',picks.has(word))
+    submit.disabled=picks.size!==4
+    say('')
+   }
+   board.append(b)
+  }
+  submit.disabled=picks.size!==4
+  $('#lives').textContent='Mistakes left · '+(4-misses)
+ }
+ function start(i){
+  round=i;groups=sets[i].slice();words=shuffle(groups.flatMap(g=>g.slice(1)))
+  picks=new Set();tried=new Set();misses=0
+  $('#solved').replaceChildren();actions.style.display='';say('')
+  Array.from($('#rounds').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+  draw()
+ }
+ sets.forEach((_,i)=>{
+  const b=document.createElement('button')
+  b.textContent='Set '+(i+1);b.onclick=()=>start(i);$('#rounds').append(b)
+ })
+ function reveal(g){
+  const line=document.createElement('div')
+  line.style.background=['#f4cd88','#bcd9bb','#cbdff5','#e0cced'][sets[round].indexOf(g)]
+  line.innerHTML='<b>'+g[0]+'</b><br>'+g.slice(1).join(' · ')
+  $('#solved').append(line)
+  words=words.filter(w=>!g.includes(w))
+ }
+ mix.onclick=()=>{words=shuffle(words);draw()}
+ clear.onclick=()=>{picks.clear();draw();say('')}
+ submit.onclick=()=>{
+  const key=[...picks].sort().join('|')
+  if(tried.has(key)){say('Already tried. Pick a different four.');return}
+  tried.add(key)
+  const matches=groups.map(g=>g.slice(1).filter(w=>picks.has(w)).length)
+  if(matches.includes(4)){
+   reveal(groups.splice(matches.indexOf(4),1)[0]);say('That’s a match!')
+  }else{
+   misses++;say(matches.includes(3)?'One away!':'Try a different four.')
+  }
+  picks.clear()
+  if(misses===4||!groups.length){
+   groups.forEach(reveal);actions.style.display='none'
+   say(misses===4?'Out of tries. Here are the groups.':'All four groups found!')
+  }
+  draw()
+ }
+ start(0)
+}
+function quiz(box,say){
+ // Sample questions. The first option is correct before shuffling.
+ const questions=[
+ ['Which instrument does Jack play?','Guitar','Cello','Saxophone'],
+ ['Which trip would fit our honeymoon wish list?','Hiking through Hawaii','A week of chess lessons','A silent reading retreat'],
+ ['Which album is a Jack favorite?','Discovery','Abbey Road','Rumours']
+ ]
+ let i=0,points=0
+ function next(){
+  const [q,...answers]=questions[i]
+  box.innerHTML='<small>Sample round · '+(i+1)+' of '+questions.length+'</small><h3>'+q+'</h3><div class="row"></div>'
+  for(const answer of shuffle(answers)){
+   const b=document.createElement('button')
+   b.textContent=answer
+   box.querySelector('.row').append(b)
+   b.onclick=()=>{
+    if(answer===answers[0])points++
+    say(answer===answers[0]?'Correct!':'Answer: '+answers[0])
+    box.querySelectorAll('button').forEach(btn=>btn.disabled=true)
+    if(++i===questions.length)box.insertAdjacentHTML('beforeend','<h3>'+points+' / '+i+'</h3>')
+    else{
+     const n=document.createElement('button')
+     n.textContent='Next question'
+     n.onclick=()=>{say('');next()}
+     box.append(n)
+    }
+   }
+  }
+ }
+ next()
+}
+function bouquet(box,say){
+ box.innerHTML='<button>Start round</button>'
+ box.firstChild.onclick=()=>{
+  box.innerHTML='<div id="field"><button id="target" aria-label="Catch bouquet">💐</button></div>'
+  const field=$('#field'),b=$('#target'),end=Date.now()+15000
+  let points=0
+  function tick(){
+   const left=Math.ceil((end-Date.now())/1000)
+   if(left<=0){clearInterval(timer);field.remove();say('Time! You caught '+points+' bouquets.');return false}
+   say(left+'s · '+points+' caught')
+   return true
+  }
+  function move(){
+   b.style.left=Math.random()*(field.clientWidth-62)+'px'
+   b.style.top=Math.random()*(field.clientHeight-62)+'px'
+  }
+  b.onclick=()=>{if(tick()){points++;move();tick()}}
+  tick();move();timer=setInterval(tick,200)
+ }
+}
+function memory(box,say){
+ const icons=['💐','💍','🥂','🍰','💌','📷']
+ let first,turns=0,pairs=0,locked=false
+ box.innerHTML='<div id="tiles"></div>'
+ shuffle([...icons,...icons]).forEach((icon,i)=>{
+  const b=document.createElement('button')
+  b.textContent='?'
+  b.setAttribute('aria-label','Card '+(i+1))
+  $('#tiles').append(b)
+  b.onclick=()=>{
+   if(locked||b===first)return
+   b.textContent=icon;b.setAttribute('aria-label',icon)
+   if(!first){first=b;return}
+   turns++
+   if(first.textContent===icon){first.disabled=b.disabled=true;first=null;pairs++}
+   else{
+    locked=true
+    setTimeout(()=>{
+     for(const card of [first,b]){
+      card.textContent='?'
+      card.setAttribute('aria-label','Card '+([...card.parentNode.children].indexOf(card)+1))
+     }
+     locked=false;first=null
+    },700)
+   }
+   say((pairs===6?'Perfect match! ':pairs+' / 6 pairs · ')+turns+' turns')
+  }
+ })
+}
+$('.logo').onclick=()=>{
+ if(location.hash==='#games')taps=(taps+1)%4
+ else location.hash='home'
+}
+$('#heart').onclick=()=>{
+ if(taps<3){taps=0;return}
+ if(++taps!==5)return
+ taps=0
+ const party=document.createElement('dialog')
+ party.id='party'
+ party.setAttribute('aria-label','Secret dance floor')
+ party.innerHTML='<h2>After hours</h2><p role="status">Pick a dark spot. Your partner lights its mirror.</p><div class="stage"><div class="ball">🪩</div><div class="guests" aria-hidden="true"></div><div class="floor"></div></div><div class="row"><button id="sound">Sound on</button><button id="leave">Leave floor</button></div>'
+ document.body.append(party)
+ const music=new Audio(window.discoTrack)
+ music.loop=true;music.volume=.45
+ let muted=false,count=0
+ const sound=$('#sound')
+ function sync(){
+  if(muted)music.pause()
+  else if(count===16)music.play().catch(()=>{muted=true;sound.textContent='Sound off'})
+  sound.textContent=muted?'Sound off':'Sound on'
+ }
+ sound.onclick=()=>{muted=!muted;sync()}
+ const floor=party.querySelector('.floor')
+ for(const [i,color] of ['#ce477a','#7c56aa','#fffcde','#14264d','#ee9545','#008372'].entries()){
+  const guest=document.createElement('span')
+  guest.className='guest'
+  guest.style.setProperty('--coat',color)
+  guest.style.setProperty('--skin',['#94503a','#e2a677','#ffce95'][i%3])
+  guest.innerHTML='<i></i><i></i>'
+  party.querySelector('.guests').append(guest)
+ }
+ for(let i=0;i<16;i++){
+  const pad=document.createElement('button')
+  pad.className='pad';pad.setAttribute('aria-label','Spot '+(i+1))
+  floor.append(pad)
+  pad.onclick=()=>{
+   for(const [j,mark] of [[i,'J'],[15-i,'♥']]){
+    const spot=floor.children[j]
+    spot.disabled=true;spot.classList.add('lit');spot.textContent=mark
+    spot.style.animationDelay=-j*.19+'s'
+   }
+   count+=2
+   party.querySelector('p').textContent=count+' / 16 spots lit'
+   if(count===16){
+    party.classList.add('live')
+    party.querySelector('h2').textContent='Disco forever!'
+    party.querySelector('p').textContent='You got the whole wedding dancing!'
+    sync()
+   }
+  }
+ }
+ party.showModal()
+ const leave=()=>party.close()
+ $('#leave').onclick=leave
+ window.addEventListener('hashchange',leave)
+ party.onclose=()=>{
+  window.removeEventListener('hashchange',leave)
+  music.pause();party.remove();$('#heart').focus()
+ }
+}
+window.addEventListener('hashchange',render)
+render()
+</script>
+</html>

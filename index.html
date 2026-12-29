@@ -45,13 +45,38 @@ input{font:18px Georgia;width:155px;text-transform:uppercase}
 #msg{min-height:28px;color:var(--rust)}
 #field{height:300px;position:relative;overflow:hidden;background:#efe4cb;border-radius:12px;touch-action:manipulation}
 #target{position:absolute;font:34px Georgia;width:62px;height:62px;padding:0;background:white;color:var(--rust)}
-#party{position:fixed;inset:0;background:#311747ee;color:#ffdf7a;display:grid;place-content:center;z-index:10;overflow:hidden}
-#heart{touch-action:manipulation}#party button{background:white;color:#311747;justify-self:center}
-#party i{position:absolute;top:-70px;pointer-events:none;font-size:35px;animation:fall 3s linear infinite}
-#party h2{font-size:10vw;animation:groove 1s infinite alternate}
-@keyframes fall{to{transform:translateY(120vh) rotate(720deg)}}
-@keyframes groove{to{transform:rotate(-6deg) scale(1.12);color:#ff87ba}}
-@media(prefers-reduced-motion:reduce){#party *{animation:none!important}}
+#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:15px 0}
+#board button{padding:18px 0;font-size:clamp(10px,2.65vw,15px);letter-spacing:0;text-transform:none;border-radius:8px}
+#rounds button,#actions button{padding:10px 12px;font-size:11px}
+button:disabled{opacity:.55;cursor:default}
+#solved div{margin:6px 0;padding:8px;border-radius:8px;font-size:16px}
+#heart{touch-action:manipulation}
+#party{background:radial-gradient(ellipse at top,#235474,#090e23 70%);color:#fff;border:none;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:16px;overflow:auto}
+#party button{color:white;border-color:#bfcdf7}
+#party h2{font-size:clamp(30px,6vh,65px)}
+#party p{font:16px system-ui;margin:10px auto}
+.stage{position:relative;width:min(94%,600px,76vh);margin:auto;isolation:isolate;padding:6px 0}
+.stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#5594b333 0 2px,transparent 3px 12%),linear-gradient(#142243,#447899);border-radius:50% 50% 8px 8px;z-index:-2}
+.ball{font-size:clamp(34px,7vh,68px);line-height:1.1;filter:grayscale(1)}
+.floor{width:75%;margin:0 auto 4%;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;transform:perspective(540px) rotateX(29deg);transform-origin:50% 50%;background:#081125;padding:7px;border-radius:10px}
+#party .pad{background:radial-gradient(circle,#587698 40%,#172744 43%);border:1px solid #5b709a;border-radius:6px;padding:0;aspect-ratio:1.2;opacity:1;font-size:16px}
+#party .lit{background:radial-gradient(circle,#c7ffff 2%,#00b8b5 60%,#006873);color:#072238;box-shadow:0 0 10px #57fafa}
+.guests{display:flex;justify-content:space-around;margin-top:10px}
+.guest{position:relative;display:block;width:12%;aspect-ratio:.72;transform-origin:bottom}
+.guest:before{content:'';position:absolute;top:0;left:20%;width:60%;height:42%;border-radius:50%;background:radial-gradient(circle at 35% 53%,#281937 5%,transparent 6%),radial-gradient(circle at 66% 53%,#281937 5%,transparent 6%),var(--skin);box-shadow:inset 0 7px #342337}
+.guest:after{content:'';position:absolute;inset:40% 21% 5%;border-radius:35% 35% 5% 5%;background:linear-gradient(130deg,#ffffff66,transparent),var(--coat);box-shadow:0 5px #172137}
+.guest i{position:absolute;background:var(--skin);width:15%;height:45%;top:45%;left:12%;border-radius:20px;transform-origin:top;transform:rotate(16deg)}
+.guest i+i{left:73%;transform:rotate(-16deg)}
+.live .guest{animation:bop .5s ease-in-out infinite alternate}
+.live .guest i{animation:wave .5s infinite alternate}
+.live .guest i+i{animation-direction:alternate-reverse}
+.live .guest:nth-child(even){animation-direction:alternate-reverse}
+.live .ball,.live .lit{animation:tint 2s linear infinite}
+.live .stage:after{content:'';position:absolute;inset:0;z-index:-1;background:conic-gradient(from 130deg at 50% 0,#ff55d788,transparent 24deg,#ffcc44aa 54deg,transparent 75deg,#00ffec99 100deg,transparent 101deg);animation:tint 3s linear infinite}
+@keyframes tint{to{filter:hue-rotate(360deg)}}
+@keyframes bop{from{transform:rotate(-12deg) scaleY(.87)}to{transform:rotate(12deg) translateY(-10%)}}
+@keyframes wave{to{transform:rotate(158deg)}}
+@media(prefers-reduced-motion:reduce){#party *,#party .stage:after{animation:none!important}}
 @media(max-width:720px){nav{gap:4px 16px}nav a{font-size:10px}.logo{width:100%;margin:auto}.hero h1 em{display:block;font-size:.86em}article{padding-top:40px}}
 </style>
 <nav aria-label="Wedding">
@@ -129,13 +154,14 @@ input{font:18px Georgia;width:155px;text-transform:uppercase}
 <details><summary>How do I RSVP?</summary><p>Visit the <a href="#rsvp">RSVP page</a> after invitations go out.</p></details>
 <details><summary>Is there a secret?</summary><p>Start at the games. Three taps on our initials, then follow your heart twice.</p></details>
 </template>
+<script src="disco.js"></script>
 <script>
 // Fill in public links here when ready. Keep responses outside this repository.
 const links={registry:'',rsvp:''}
 const $=s=>document.querySelector(s)
 const games={
  letters:['Love Letters','Find a five-letter wedding word using color clues.'],
- tables:['Table for Three','Seat nine words at three tables by their hidden themes.'],
+ tables:['Seating Chart','Find four groups of four words. Each table has one hidden connection.'],
  quiz:['Who knows us?','A quick round of trivia about the two of us.'],
  catch:['Bouquet Blitz','Catch as many bouquets as you can in 15 seconds.'],
  memory:['Perfect Pairs','Match the wedding keepsakes in as few turns as possible.']
@@ -205,24 +231,85 @@ function letters(box,say){
  }
 }
 function tables(box,say){
- const groups=shuffle([['Cake flavors','Vanilla','Lemon','Chocolate'],['Dance styles','Tango','Waltz','Swing'],['Bouquet flowers','Peony','Rose','Dahlia'],['Ring metals','Gold','Platinum','Silver'],['Camera gear','Lens','Flash','Tripod'],['Table settings','Fork','Napkin','Plate']]).slice(0,3)
- box.innerHTML='<div id="solved"></div><div id="tiles"></div>'
- let won=0
- for(const word of shuffle(groups.flatMap(g=>g.slice(1)))){
-  const b=document.createElement('button')
-  b.textContent=word
-  $('#tiles').append(b)
-  b.onclick=()=>{
-   b.classList.toggle('chosen')
-   const picks=[...box.querySelectorAll('.chosen')]
-   const group=groups.find(g=>picks.every(p=>g.includes(p.textContent)))
-   if(picks.length!==3)return
-   if(!group){say('Try a different trio.');picks.forEach(p=>p.classList.remove('chosen'));return}
-   picks.forEach(p=>p.remove())
-   $('#solved').insertAdjacentHTML('beforeend','<p><b>'+group[0]+'</b> · '+group.slice(1).join(', ')+'</p>')
-   say(++won===3?'All seated!':'A perfect table!')
+ const sets=[
+  [
+   ['Things you can tie','Knot','Bow','Shoes','Score'],
+   ['At the bar','Bitters','Shaker','Jigger','Lime'],
+   ['Follow “wedding”','Cake','Band','Bells','Planner'],
+   ['Camera settings','Focus','Aperture','ISO','Exposure']
+  ],[
+   ['Things with rings','Saturn','Tree','Phone','Binder'],
+   ['Dance moves','Spin','Dip','Slide','Step'],
+   ['Before “dress”','Sun','Cocktail','Bridesmaid','Rehearsal'],
+   ['Ways to get there','Train','Limo','Ferry','Taxi']
+  ],[
+   ['Can be exchanged','Vows','Glances','Gifts','Currency'],
+   ['At a place setting','Fork','Glass','Plate','Napkin'],
+   ['Things with keys','Piano','Map','Lock','Keyboard'],
+   ['Follow “first”','Dance','Look','Class','Aid']
+  ]
+ ]
+ box.innerHTML='<div class="row" id="rounds"></div><div id="solved"></div><div id="board"></div><p id="lives"></p><div class="row" id="actions"><button>Shuffle</button><button>Clear</button><button class="pill">Submit four</button></div>'
+ const board=$('#board'),actions=$('#actions')
+ const [mix,clear,submit]=actions.children
+ let groups,words,picks,misses,tried,round
+ function draw(){
+  board.replaceChildren()
+  for(const word of words){
+   const b=document.createElement('button')
+   b.textContent=word
+   b.setAttribute('aria-pressed',picks.has(word))
+   b.onclick=()=>{
+    if(picks.has(word))picks.delete(word)
+    else if(picks.size<4)picks.add(word)
+    else return
+    b.setAttribute('aria-pressed',picks.has(word))
+    submit.disabled=picks.size!==4
+    say('')
+   }
+   board.append(b)
   }
+  submit.disabled=picks.size!==4
+  $('#lives').textContent='Mistakes left · '+(4-misses)
  }
+ function start(i){
+  round=i;groups=sets[i].slice();words=shuffle(groups.flatMap(g=>g.slice(1)))
+  picks=new Set();tried=new Set();misses=0
+  $('#solved').replaceChildren();actions.style.display='';say('')
+  Array.from($('#rounds').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+  draw()
+ }
+ sets.forEach((_,i)=>{
+  const b=document.createElement('button')
+  b.textContent='Set '+(i+1);b.onclick=()=>start(i);$('#rounds').append(b)
+ })
+ function reveal(g){
+  const line=document.createElement('div')
+  line.style.background=['#f4cd88','#bcd9bb','#cbdff5','#e0cced'][sets[round].indexOf(g)]
+  line.innerHTML='<b>'+g[0]+'</b><br>'+g.slice(1).join(' · ')
+  $('#solved').append(line)
+  words=words.filter(w=>!g.includes(w))
+ }
+ mix.onclick=()=>{words=shuffle(words);draw()}
+ clear.onclick=()=>{picks.clear();draw();say('')}
+ submit.onclick=()=>{
+  const key=[...picks].sort().join('|')
+  if(tried.has(key)){say('Already tried. Pick a different four.');return}
+  tried.add(key)
+  const matches=groups.map(g=>g.slice(1).filter(w=>picks.has(w)).length)
+  if(matches.includes(4)){
+   reveal(groups.splice(matches.indexOf(4),1)[0]);say('That’s a match!')
+  }else{
+   misses++;say(matches.includes(3)?'One away!':'Try a different four.')
+  }
+  picks.clear()
+  if(misses===4||!groups.length){
+   groups.forEach(reveal);actions.style.display='none'
+   say(misses===4?'Out of tries. Here are the groups.':'All four groups found!')
+  }
+  draw()
+ }
+ start(0)
 }
 function quiz(box,say){
  // Sample questions. The first option is correct before shuffling.
@@ -312,23 +399,58 @@ $('#heart').onclick=()=>{
  if(taps<3){taps=0;return}
  if(++taps!==5)return
  taps=0
- const party=document.createElement('div')
+ const party=document.createElement('dialog')
  party.id='party'
- party.innerHTML='<h2>DISCO FOREVER!</h2><p>You found the secret dance floor.</p><button>Back to the party</button>'
- for(let i=0;i<70;i++){
-  const bit=document.createElement('i')
-  bit.setAttribute('aria-hidden','true')
-  bit.textContent=['🪩','♥','✦','💍','🕺'][i%5]
-  bit.style.left=Math.random()*100+'%'
-  bit.style.animationDelay=-Math.random()*4+'s'
-  party.append(bit)
- }
+ party.setAttribute('aria-label','Secret dance floor')
+ party.innerHTML='<h2>After hours</h2><p role="status">Pick a dark spot. Your partner lights its mirror.</p><div class="stage"><div class="ball">🪩</div><div class="guests" aria-hidden="true"></div><div class="floor"></div></div><div class="row"><button id="sound">Sound on</button><button id="leave">Leave floor</button></div>'
  document.body.append(party)
- const close=()=>{party.remove();document.removeEventListener('keydown',esc);$('#heart').focus()}
- const esc=e=>{if(e.key==='Escape')close()}
- document.addEventListener('keydown',esc)
- party.querySelector('button').onclick=close
- party.querySelector('button').focus()
+ const music=new Audio(window.discoTrack)
+ music.loop=true;music.volume=.45
+ let muted=false,count=0
+ const sound=$('#sound')
+ function sync(){
+  if(muted)music.pause()
+  else if(count===16)music.play().catch(()=>{muted=true;sound.textContent='Sound off'})
+  sound.textContent=muted?'Sound off':'Sound on'
+ }
+ sound.onclick=()=>{muted=!muted;sync()}
+ const floor=party.querySelector('.floor')
+ for(const [i,color] of ['#ce477a','#7c56aa','#fffcde','#14264d','#ee9545','#008372'].entries()){
+  const guest=document.createElement('span')
+  guest.className='guest'
+  guest.style.setProperty('--coat',color)
+  guest.style.setProperty('--skin',['#94503a','#e2a677','#ffce95'][i%3])
+  guest.innerHTML='<i></i><i></i>'
+  party.querySelector('.guests').append(guest)
+ }
+ for(let i=0;i<16;i++){
+  const pad=document.createElement('button')
+  pad.className='pad';pad.setAttribute('aria-label','Spot '+(i+1))
+  floor.append(pad)
+  pad.onclick=()=>{
+   for(const [j,mark] of [[i,'J'],[15-i,'♥']]){
+    const spot=floor.children[j]
+    spot.disabled=true;spot.classList.add('lit');spot.textContent=mark
+    spot.style.animationDelay=-j*.19+'s'
+   }
+   count+=2
+   party.querySelector('p').textContent=count+' / 16 spots lit'
+   if(count===16){
+    party.classList.add('live')
+    party.querySelector('h2').textContent='Disco forever!'
+    party.querySelector('p').textContent='You got the whole wedding dancing!'
+    sync()
+   }
+  }
+ }
+ party.showModal()
+ const leave=()=>party.close()
+ $('#leave').onclick=leave
+ window.addEventListener('hashchange',leave)
+ party.onclose=()=>{
+  window.removeEventListener('hashchange',leave)
+  music.pause();party.remove();$('#heart').focus()
+ }
 }
 window.addEventListener('hashchange',render)
 render()

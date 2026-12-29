@@ -5,31 +5,67 @@
 <title>Our wedding</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#faf6eb;color:#233f34;text-align:center;font:18px/1.55 Georgia,serif}
-nav,small,a{font:600 11px/1.6 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.18em}
-nav{display:flex;justify-content:center;align-items:center;gap:clamp(20px,5vw,80px);padding:24px 0;border-bottom:1px solid #26423533}
-a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}
-header{position:relative;isolation:isolate;background:linear-gradient(#faf6eb,#f8dfbd);overflow:hidden}
-h1,h2{font-weight:400;line-height:1.03;margin:.22em auto;letter-spacing:-.055em}
-h1{font-size:clamp(56px,9vw,150px)}
-h2{font-size:clamp(42px,6vw,78px)}
-em{color:#9b492c}
-.intro{padding:clamp(56px,10vh,120px) 16px 0}
-svg{width:100%;height:clamp(260px,27vw,520px);display:block}
-section{padding:80px 22px}
-p{max-width:38ch;margin:24px auto}
-summary{font-size:20px}h2+details{margin-top:36px}details{max-width:600px;margin:auto;border-top:1px solid #233f3450;text-align:left;padding:18px 0}
-summary{cursor:pointer}details p{margin:12px 0;font-size:16px}
-#rsvp{background:#233f34;color:#faf6eb}
-footer{padding:28px}
+:root{--ink:#203e34;--rust:#a44329;--paper:#fcf7eb;--line:#27483944}
+body{margin:0;background:var(--paper);color:var(--ink);text-align:center;font:18px/1.5 Georgia,serif}
+a,button{color:inherit;cursor:pointer}
+nav,footer,.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+nav{padding:16px 4%;gap:clamp(12px,3vw,50px);border-bottom:1px solid var(--line)}
+nav a,small,.pill,footer,button{font:600 12px/1.45 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;text-decoration:none}
+nav a{padding:9px 0;border-bottom:1px solid transparent}
+nav a:not(.pill)[aria-current],nav a:not(.pill):hover{color:var(--rust);border-color:currentColor}
+button,.pill,input{border:1px solid var(--ink);border-radius:35px;background:transparent;padding:13px 23px}
+button:hover,.pill,.chosen,button[aria-pressed=true]{background:var(--ink);color:white}
+.pill:hover{background:var(--rust)}
+.logo{touch-action:manipulation;font:italic 30px Georgia;letter-spacing:-3px;border:none;padding:0 8px;text-transform:none;margin-right:auto}
+h1,h2,h3{font-weight:400;line-height:1.05;margin:.32em auto;letter-spacing:-.05em}
+h1{font-size:clamp(48px,7vw,108px)}
+h2{font-size:clamp(34px,4vw,66px)}
+h3{font-size:30px}
+em,small{color:var(--rust)}
+p{max-width:46ch;margin:20px auto}
+.hero{padding-top:clamp(48px,8vh,110px);background:linear-gradient(#fcf7eb,#f7dbb5)}
+.hero h1{font-size:clamp(60px,9vw,154px);margin:.22em 10px}
+svg{width:100%;display:block;height:clamp(255px,26vw,550px);margin-top:12px}
+article{max-width:1080px;padding:65px 18px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px;margin:36px auto}
+.card{padding:32px 20px;background:#f4eddb;border-radius:8px;text-decoration:none;border:1px solid #e4dac2}
+a.card:hover{background:#eddfc5;transform:translateY(-3px)}
+.card p{margin-bottom:0}
+details{max-width:680px;margin:auto;border-bottom:1px solid var(--line);text-align:left;padding:18px 0}
+summary{cursor:pointer;font-size:22px}
+details p{margin:12px 0}
+footer{padding:25px;background:var(--ink);color:var(--paper);gap:25px}
+main{min-height:80vh}
+#play{margin:30px auto;max-width:650px}
+input{font:18px Georgia;width:155px;text-transform:uppercase}
+.tile{display:inline-grid;place-items:center;width:44px;height:46px;margin:3px;border-radius:50%;background:#e0dacb;font:bold 20px Georgia}
+.hit{background:#245344;color:white}.near{background:#f6bd64}
+#tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:22px 0}
+#tiles button{padding:16px 0;font-size:clamp(10px,2vw,14px);letter-spacing:0;border-radius:6px}
+#msg{min-height:28px;color:var(--rust)}
+#field{height:300px;position:relative;overflow:hidden;background:#efe4cb;border-radius:12px;touch-action:manipulation}
+#target{position:absolute;font:34px Georgia;width:62px;height:62px;padding:0;background:white;color:var(--rust)}
+#party{position:fixed;inset:0;background:#311747ee;color:#ffdf7a;display:grid;place-content:center;z-index:10;overflow:hidden}
+#heart{touch-action:manipulation}#party button{background:white;color:#311747;justify-self:center}
+#party i{position:absolute;top:-70px;pointer-events:none;font-size:35px;animation:fall 3s linear infinite}
+#party h2{font-size:10vw;animation:groove 1s infinite alternate}
+@keyframes fall{to{transform:translateY(120vh) rotate(720deg)}}
+@keyframes groove{to{transform:rotate(-6deg) scale(1.12);color:#ff87ba}}
+@media(prefers-reduced-motion:reduce){#party *{animation:none!important}}
+@media(max-width:720px){nav{gap:4px 16px}nav a{font-size:10px}.logo{width:100%;margin:auto}.hero h1 em{display:block;font-size:.86em}article{padding-top:40px}}
 </style>
-<header id="top">
-<nav><a href="#details">Details</a><a href="#questions">FAQ</a><a href="#rsvp">RSVP</a></nav>
-<div class="intro">
-<small>Our wedding</small>
-<h1>We’re getting <em>married!</em></h1>
+<nav aria-label="Wedding">
+<button class="logo" aria-label="Wedding monogram">J&amp;J</button>
+<a href="#home">Home</a><a href="#wedding">Wedding</a><a href="#travel">Travel</a><a href="#registry">Registry</a><a href="#games">Games</a><a href="#faq">FAQ</a><a class="pill" href="#rsvp">RSVP</a>
+</nav>
+<main></main>
+<footer>Made with love <button id="heart" aria-label="Heart">♥</button><a href="#home">Home</a></footer>
+<template id="home">
+<div class="hero">
+<small>We're getting married</small>
+<h1>Jack <em>&amp; Jazmin</em></h1>
 <p>We can’t wait to celebrate with you.</p>
-</div>
+<a class="pill" href="#wedding">Wedding details ↓</a>
 <svg viewBox="0 0 1440 390" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs>
 <g id="tree"><path d="M-3 0V-60H3V0" fill="#493e27"/><path d="M0-174Q-16-157-19-110Q-34-31 0-25Q32-29 18-98Q15-151 0-174" fill="#254635"/><path d="M0-174Q-24-46 0-25Q-34-31-19-110Q-16-157 0-174" fill="#526542"/></g>
@@ -57,20 +93,244 @@ footer{padding:28px}
 <path fill="#233f34" d="M0 203Q320 260 542 390H0M1440 205Q1110 242 818 390H1440"/>
 <rect width="100%" height="100%" filter="url(#paper)" opacity=".12"/>
 </svg>
-</header>
-<main>
-<section id="details">
-<small>Wedding details</small>
-<h2>When &amp; where</h2>
-<p>We’ll share the date, venue and schedule here once our plans are set.</p>
-</section>
-<section id="questions">
-<h2>Guest questions</h2>
-
-<details><summary>Where should I stay?</summary><p>We’ll add nearby lodging options once we confirm the venue.</p></details>
-<details><summary>How do I RSVP?</summary><p>Once invitations go out, you’ll find the RSVP link below.</p></details>
-</section>
-<section id="rsvp"><small>RSVP</small><h2>Will you join us?</h2><p>RSVPs will open when invitations go out.</p></section>
-</main>
-<footer><a href="#top">Back to top ↑</a></footer>
+</div>
+<article>
+<small>Before the big day</small><h2>Make yourself at home</h2>
+<div class="grid">
+<a class="card" href="#travel"><h3>Plan your trip</h3>Directions &amp; places to stay →</a>
+<a class="card" href="#games"><h3>Play a round</h3>Puzzles, trivia &amp; arcade →</a>
+<a class="card" href="#faq"><h3>Good to know</h3>Guest questions →</a>
+</div>
+</article>
+</template>
+<template id="wedding">
+<small>Our wedding</small><h1>The big day</h1>
+<p>We’ll share the date and location here as soon as we’ve made it official.</p>
+<div class="grid">
+<div class="card"><small>01</small><h3>Ceremony</h3>Time and venue to come</div>
+<div class="card"><small>02</small><h3>Reception</h3>Dinner details to come</div>
+<div class="card"><small>03</small><h3>Dancing</h3>Bring your favorite moves!</div>
+</div>
+<a class="pill" href="#travel">Plan your trip →</a>
+</template>
+<template id="travel">
+<small>Travel &amp; stay</small><h1>Getting here</h1>
+<div class="grid">
+<div class="card"><h3>Directions</h3>We’ll add maps and parking instructions once the venue is confirmed.</div>
+<div class="card"><h3>Where to stay</h3>Check back before booking for nearby hotels and any group rates.</div>
+</div>
+<a href="#faq">More guest questions →</a>
+</template>
+<template id="faq">
+<small>Guest guide</small><h1>Good to know</h1>
+<details><summary>What should I wear?</summary><p>We’ll post the dress code and indoor or outdoor plans here.</p></details>
+<details><summary>Can I bring a guest or my children?</summary><p>Please check the names on your invitation when it arrives.</p></details>
+<details><summary>What if I have a food allergy?</summary><p>Please let us know directly so we can discuss it with our caterer.</p></details>
+<details><summary>How do I RSVP?</summary><p>Visit the <a href="#rsvp">RSVP page</a> after invitations go out.</p></details>
+<details><summary>Is there a secret?</summary><p>Start at the games. Three taps on our initials, then follow your heart twice.</p></details>
+</template>
+<script>
+// Fill in public links here when ready. Keep responses outside this repository.
+const links={registry:'',rsvp:''}
+const $=s=>document.querySelector(s)
+const games={
+ letters:['Love Letters','Find a five-letter wedding word using color clues.'],
+ tables:['Table for Three','Seat nine words at three tables by their hidden themes.'],
+ quiz:['Who knows us?','A quick round of trivia about the two of us.'],
+ catch:['Bouquet Blitz','Catch as many bouquets as you can in 15 seconds.'],
+ memory:['Perfect Pairs','Match the wedding keepsakes in as few turns as possible.']
+}
+const main=$('main')
+let timer, taps=0
+function render(){
+ clearInterval(timer)
+ taps=0
+ const id=location.hash.slice(1)
+ const page=['wedding','travel','registry','rsvp','faq','games',...Object.keys(games)].includes(id)?id:'home'
+ const active=Object.hasOwn(games,page)?'games':page
+ document.querySelectorAll('nav a').forEach(a=>{
+  if(a.hash==='#'+active)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ })
+ let html=''
+ if(page==='games'){
+  html='<small>The wedding arcade</small><h1>Let’s play</h1><div class="grid">'+Object.entries(games).map(([key,[name,desc]],i)=>
+  '<a class="card" href="#'+key+'"><small>0'+(i+1)+' / Play →</small><h3>'+name+'</h3>'+desc+'</a>').join('')+'</div>'
+ }else if(active==='games'){
+  html='<a href="#games">← All games</a><h1>'+games[page][0]+'</h1><p>'+games[page][1]+'</p><div id="play"></div><p role="status" id="msg"></p><button id="again">Restart</button>'
+ }else if(page==='registry'||page==='rsvp'){
+  const gifts=page==='registry'
+  html=gifts?'<small>Gift registry</small><h1>Thank you</h1><p>Having you there means the most to us.</p>':'<small>RSVP</small><h1>Will you join us?</h1>'
+  html+=links[page]?'<a class="pill" href="'+links[page]+'">'+(gifts?'Visit registry':'Respond online')+'</a>':'<p>'+(gifts?'We’ll share our registry here when it’s ready.':'RSVPs aren’t open yet. Check back when your invitation arrives.')+'</p>'
+ }else html=$('#'+page).innerHTML
+ main.innerHTML=page==='home'?html:'<article>'+html+'</article>'
+ document.title=main.querySelector('h1').textContent+' · Our wedding'
+ if($('#again')){
+  $('#again').onclick=render
+  const play=$('#play'), say=text=>$('#msg').textContent=text
+  ;({letters,tables,quiz,catch:bouquet,memory})[page](play,say)
+ }
+ window.scrollTo(0,0)
+}
+function shuffle(items){
+ const a=items.slice()
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[a[i],a[j]]=[a[j],a[i]]
+ }
+ return a
+}
+function score(word,guess){
+ const rest=[...word],rank=Array(5).fill('')
+ for(let i=0;i<5;i++)if(word[i]===guess[i]){rank[i]='hit';rest[i]=null}
+ for(let i=0;i<5;i++){
+  const j=rest.indexOf(guess[i])
+  if(!rank[i]&&j>=0){rank[i]='near';rest[j]=null}
+ }
+ return rank
+}
+function letters(box,say){
+ const [word,hint]=shuffle([['TOAST','Raise a glass'],['AISLE','A memorable walk'],['DANCE','A first for two'],['RINGS','Two circles'],['VOWED','Made a promise'],['CAKES','Sweet tiers'],['ROSES','Classic bouquet blooms']])[0]
+ let turn=0
+ box.innerHTML='<p>Green = right spot · Gold = wrong spot<br>Gray = no match · Six tries</p><div id="history"></div><form class="row"><input required aria-label="Five letters" maxlength="5" pattern="[A-Za-z]{5}" autocomplete="off"><button>Guess</button></form><p>Clue · '+hint+'</p>'
+ const input=box.querySelector('input')
+ box.querySelector('form').onsubmit=e=>{
+  e.preventDefault()
+  const guess=input.value.toUpperCase()
+  const rank=score(word,guess)
+  $('#history').insertAdjacentHTML('beforeend','<div>'+rank.map((r,i)=>'<span class="tile '+r+'" aria-label="'+guess[i]+' '+(r||'absent')+'">'+guess[i]+'</span>').join('')+'</div>')
+  turn++
+  if(guess===word||turn===6){e.target.remove();say(guess===word?'You got it in '+turn+'!':'The word was '+word+'.')}
+  else{input.value='';input.focus();say((6-turn)+' tries left')}
+ }
+}
+function tables(box,say){
+ const groups=shuffle([['Cake flavors','Vanilla','Lemon','Chocolate'],['Dance styles','Tango','Waltz','Swing'],['Bouquet flowers','Peony','Rose','Dahlia'],['Ring metals','Gold','Platinum','Silver'],['Camera gear','Lens','Flash','Tripod'],['Table settings','Fork','Napkin','Plate']]).slice(0,3)
+ box.innerHTML='<div id="solved"></div><div id="tiles"></div>'
+ let won=0
+ for(const word of shuffle(groups.flatMap(g=>g.slice(1)))){
+  const b=document.createElement('button')
+  b.textContent=word
+  $('#tiles').append(b)
+  b.onclick=()=>{
+   b.classList.toggle('chosen')
+   const picks=[...box.querySelectorAll('.chosen')]
+   const group=groups.find(g=>picks.every(p=>g.includes(p.textContent)))
+   if(picks.length!==3)return
+   if(!group){say('Try a different trio.');picks.forEach(p=>p.classList.remove('chosen'));return}
+   picks.forEach(p=>p.remove())
+   $('#solved').insertAdjacentHTML('beforeend','<p><b>'+group[0]+'</b> · '+group.slice(1).join(', ')+'</p>')
+   say(++won===3?'All seated!':'A perfect table!')
+  }
+ }
+}
+function quiz(box,say){
+ // Sample questions. The first option is correct before shuffling.
+ const questions=[
+ ['Which instrument does Jack play?','Guitar','Cello','Saxophone'],
+ ['Which trip would fit our honeymoon wish list?','Hiking through Hawaii','A week of chess lessons','A silent reading retreat'],
+ ['Which album is a Jack favorite?','Discovery','Abbey Road','Rumours']
+ ]
+ let i=0,points=0
+ function next(){
+  const [q,...answers]=questions[i]
+  box.innerHTML='<small>Sample round · '+(i+1)+' of '+questions.length+'</small><h3>'+q+'</h3><div class="row"></div>'
+  for(const answer of shuffle(answers)){
+   const b=document.createElement('button')
+   b.textContent=answer
+   box.querySelector('.row').append(b)
+   b.onclick=()=>{
+    if(answer===answers[0])points++
+    say(answer===answers[0]?'Correct!':'Answer: '+answers[0])
+    box.querySelectorAll('button').forEach(btn=>btn.disabled=true)
+    if(++i===questions.length)box.insertAdjacentHTML('beforeend','<h3>'+points+' / '+i+'</h3>')
+    else{
+     const n=document.createElement('button')
+     n.textContent='Next question'
+     n.onclick=()=>{say('');next()}
+     box.append(n)
+    }
+   }
+  }
+ }
+ next()
+}
+function bouquet(box,say){
+ box.innerHTML='<button>Start round</button>'
+ box.firstChild.onclick=()=>{
+  box.innerHTML='<div id="field"><button id="target" aria-label="Catch bouquet">💐</button></div>'
+  const field=$('#field'),b=$('#target'),end=Date.now()+15000
+  let points=0
+  function tick(){
+   const left=Math.ceil((end-Date.now())/1000)
+   if(left<=0){clearInterval(timer);field.remove();say('Time! You caught '+points+' bouquets.');return false}
+   say(left+'s · '+points+' caught')
+   return true
+  }
+  function move(){
+   b.style.left=Math.random()*(field.clientWidth-62)+'px'
+   b.style.top=Math.random()*(field.clientHeight-62)+'px'
+  }
+  b.onclick=()=>{if(tick()){points++;move();tick()}}
+  tick();move();timer=setInterval(tick,200)
+ }
+}
+function memory(box,say){
+ const icons=['💐','💍','🥂','🍰','💌','📷']
+ let first,turns=0,pairs=0,locked=false
+ box.innerHTML='<div id="tiles"></div>'
+ shuffle([...icons,...icons]).forEach((icon,i)=>{
+  const b=document.createElement('button')
+  b.textContent='?'
+  b.setAttribute('aria-label','Card '+(i+1))
+  $('#tiles').append(b)
+  b.onclick=()=>{
+   if(locked||b===first)return
+   b.textContent=icon;b.setAttribute('aria-label',icon)
+   if(!first){first=b;return}
+   turns++
+   if(first.textContent===icon){first.disabled=b.disabled=true;first=null;pairs++}
+   else{
+    locked=true
+    setTimeout(()=>{
+     for(const card of [first,b]){
+      card.textContent='?'
+      card.setAttribute('aria-label','Card '+([...card.parentNode.children].indexOf(card)+1))
+     }
+     locked=false;first=null
+    },700)
+   }
+   say((pairs===6?'Perfect match! ':pairs+' / 6 pairs · ')+turns+' turns')
+  }
+ })
+}
+$('.logo').onclick=()=>{
+ if(location.hash==='#games')taps=(taps+1)%4
+ else location.hash='home'
+}
+$('#heart').onclick=()=>{
+ if(taps<3){taps=0;return}
+ if(++taps!==5)return
+ taps=0
+ const party=document.createElement('div')
+ party.id='party'
+ party.innerHTML='<h2>DISCO FOREVER!</h2><p>You found the secret dance floor.</p><button>Back to the party</button>'
+ for(let i=0;i<70;i++){
+  const bit=document.createElement('i')
+  bit.setAttribute('aria-hidden','true')
+  bit.textContent=['🪩','♥','✦','💍','🕺'][i%5]
+  bit.style.left=Math.random()*100+'%'
+  bit.style.animationDelay=-Math.random()*4+'s'
+  party.append(bit)
+ }
+ document.body.append(party)
+ const close=()=>{party.remove();document.removeEventListener('keydown',esc);$('#heart').focus()}
+ const esc=e=>{if(e.key==='Escape')close()}
+ document.addEventListener('keydown',esc)
+ party.querySelector('button').onclick=close
+ party.querySelector('button').focus()
+}
+window.addEventListener('hashchange',render)
+render()
+</script>
 </html>
